@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "端点为一时更小的正整数为空，因此一确实入集。固定上游允许零为端点，去掉单个端点对集合是否无限没有影响。",
+      "clause": "infinitely-many-positive-endpoints",
+      "conclusion": "Set.Infinite 精确表达存在无穷多个合格端点。该结论的否定是合格集合有限，等价于所有充分大的正端点都能找到违规见证。",
+      "definitions": "一个端点在且仅在小于它的每个正整数都满足障碍不等式时入集。计数函数取不同素因子个数，由同一冻结定义给出。",
+      "dependencies": "使用 Mathlib 的 Set.Infinite 和自然数的有限区间性质。每个有界的自然数子集是有限集，因此可互换无限性与无上界。",
+      "hypotheses": "端点是自然数并显式满足正性。原问并未要求端点是素数、同余类中的整数或具有正密度的一族整数。",
+      "nonvacuity": "自然数正端点没有共同上界。单个平凡端点或任意有限的计算列表都达不到无限性结论，端点七还给出一次实际失败。",
+      "quantifiers": "先在集合中逐个检验端点，再对整个端点集合断言无限。自然数集合无限等价于在每个界之上都有一个满足条件的端点。",
+      "scope_and_credit": "此量词对应 Erdős 一九七九年 Acta 印本第七十一页的无穷多个障碍问题。该页定理一给出的正密度结果属于素因子指数乘积函数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "端点大于一时，最小输入一和最大输入端点减一都在范围中。零与端点自身不在范围内，上游增加的零输入自动满足不等式。",
+      "clause": "every-smaller-positive-integer",
+      "conclusion": "所有受检整数都必须满足不等式。对一个端点否定该全称条件，等价于在其正整数区间内存在一个违规整数。",
+      "definitions": "令间距为端点减去被检验的整数，得到从一到端点减一的整数区间。由端点减去间距恢复原整数，两个变换互为逆。",
+      "dependencies": "量词和前提只用自然数顺序。与 Lau 的间距形式对换只在严格较小的正整数上取差，因此自然数截断不会改变结果。",
+      "hypotheses": "两个前提依次要求被检验整数为正且严格小于当前端点。原式定义的正整数区间在 Lean 中由这两个蕴含前提完整恢复。",
+      "nonvacuity": "端点二包含输入一，端点七包含输入六，因而该范围在端点大于一时有实际约束，不等式也可能在范围内失败。",
+      "quantifiers": "任取已经选定的端点，再全称量化所有满足正性和严格小于该端点的自然数。每个受检整数的义务都属于同一个端点。",
+      "scope_and_credit": "Lau 的猜想二覆盖这一整段间距。推论一点五使用统一的较大起点。Tao 与 Teräväinen 的注一点二指出间距一和二的困难。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Mathlib 明确给出 cardDistinctFactors_one 和 cardDistinctFactors_zero。输入一的零计数是题面约定的直接实现，输入零仅用于和固定上游比较。",
+      "clause": "distinct-prime-count",
+      "conclusion": "一的素因子列表为空，所以计数为零。素数幂只计其底素数一次，例如八与二有相同计数，六因二和三而计为二。",
+      "definitions": "固定 Mathlib 的 cardDistinctFactors 定义为 primeFactorsList.dedup.length。素因子列表包含分解中的素因子，去重再求长度正是原文的不同素因子数。",
+      "dependencies": "定义依据固定 Mathlib 提交 0df444a360eaa60ab8c11dca51a86af692955474 的 Misc.lean 和固定 Formal Conjectures 的 omega 记号。",
+      "hypotheses": "原文计数的输入是正整数。Lean 的定义可用于所有自然数，目标通过正性条件把实际用量恢复到原文的定义域。",
+      "nonvacuity": "四只含素数二，六含二和三，因此计数会随输入变化。四的计数为一，也给出了去重与按重数计数的具体区别。",
+      "quantifiers": "同一个确定的算术函数用于所有受检正整数。所有整除该整数的素数各计一次，素数的指数和端点的选择都不改变计数规则。",
+      "scope_and_credit": "Erdős 的 Acta 版以 ν 表示不同素因子数，现代索引与 Lau 使用 ω。按重数计数的函数及素因子指数乘积属于同页讨论的其他目标。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "端点三与输入二给出相等。端点七与输入六给出八大于七，正好触发逐端点的严格违反条件。差为一时要求至多一个不同素因子。",
+      "clause": "unit-coefficient-barrier-inequality",
+      "conclusion": "非严格小于等于保留抵达障碍的情形。以端点和输入之差作为间距，减去两边同一个输入，就得到 Lau 猜想二的计数不大于间距。",
+      "definitions": "左端是输入加上该输入的不同素因子数，右端是候选端点。自然数加法和大小关系经实数嵌入后保持，故固定上游的不等式等价。",
+      "dependencies": "由自然数加法的保序与消去性质得到原式和间距式的双向推导。闭合目标依赖 Mathlib 提供的计数及顺序，未把任何文献结果列为假设。",
+      "hypotheses": "比较在正输入严格小于正端点时适用。式（1）与冻结目标都让计数隐含乘以一，原问没有自由选取的系数或间距阈值。",
+      "nonvacuity": "约束可能取等也可能被违反。即使固定阈值以上的间距事件在无穷多个端点成立，仍须在同一端点同时建立阈值以下的每条不等式。",
+      "quantifiers": "对每个候选端点，在它以下全部正整数上要求同一个单位系数不等式。外层仍须有无穷多个同时满足这些检验的端点。",
+      "scope_and_credit": "单位系数原问由 Erdős 提出。Lau 推论一点五是长间距的部分肯定结果。Lau 定理一点三及平移给出可选正系数的第二问，对第一问的完整证明或否证在所查材料中仍待取得。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f831c6ac2bdf64b36c8078990ee26f72a36b7fbf1578613ccdf3ce0be2b0e8c1",
+  "repository": "lean4human/L4H-20261213-230914-40BD-DistinctPrimeFactorCountHasInfinitelyManyBarriers",
+  "reviewer_operation": "site-review-bL6uMhWhe5TWOH9Pw3TpqCJ2uEVHtXnH2gkCJQbb_a0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Acta 印本第 71 页式（1）写出 m + f(m) ≤ n 并紧接着要求 “for every m < n.”。同页下文将 ν 定义为不同素因子数，并写道 “This would follow immediately if we could prove that ν(n) has infinitely many barriers.” 后一句另问某个正系数的放宽版。主出处、Mathematics Magazine 第 68 页第 4 题和已核摘要的 Erdős 第 413 题登记均可回查。冻结目标保留第一问的完整量词和界。Lau 预印本 arXiv:2604.15042v3（2026 年 10 月 13 日）第 2 页猜想 2 给出全部正间距的等价形式，第 4 页推论 1.5 只完成固定阈值起的范围。沿该文第 3 页定理 1.3 可将端点 N 改为 N − 2，并在每个正间距 k 使用 C log(k + 2) ≤ 2Ck。因此一个固定的足够小的正系数可覆盖全部间距，回答第二问。该推导只保证可选系数，第一问固定系数为一。Tao 和 Teräväinen 的 arXiv:2512.01739v2 注 1.2 与脚注 2 记录短间距难点和 Lau 对数界，管理引用准确归入背景。管理详情把 Lau 猜想 2 标为 2026 年 10 月 13 日仍开放，未将任何部分结果记为完整证明或否证。提出者和年份为 Paul Erdős、1979 年，数论、素数、研究论文、开放问题、Erdős 问题的中英文标签与出处及目标相符。指定 KaTeX 0.19.1 在严格模式下渲染了冻结和管理回读的 37 处公式，端点与被检验整数、括号、加法、严格小于、非严格不等式和输入一时的零值均与正文及 Lean 对应。",
+  "source_digest": "bcda6e1230f269a52924d68c160ae9b98a1b73275754228f4fc2606d501ddec6",
+  "target_id": "proposition"
+}

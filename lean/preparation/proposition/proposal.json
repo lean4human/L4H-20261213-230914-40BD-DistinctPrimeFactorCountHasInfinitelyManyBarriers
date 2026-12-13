@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Are there infinitely many positive integers $n$",
+      "id": "infinitely-many-positive-endpoints",
+      "lean_fragment": "Set.Infinite {n : ℕ | 0 < n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every positive integer $m<n$",
+      "id": "every-smaller-positive-integer",
+      "lean_fragment": "∀ m : ℕ, 0 < m → m < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every positive integer $m$, let $\\omega(m)$ be the number of distinct primes dividing $m$. Each prime is counted once, and $\\omega(1)=0$.",
+      "id": "distinct-prime-count",
+      "lean_fragment": "ArithmeticFunction.cardDistinctFactors m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nm+\\omega(m)\\le n?\n$$",
+      "id": "unit-coefficient-barrier-inequality",
+      "lean_fragment": "m + ArithmeticFunction.cardDistinctFactors m ≤ n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-438d8b5ba7658913b1824215547aad0ea0d9729a",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition fixes the coefficient at one and requires simultaneous control at every positive gap for infinitely many endpoints. It gives contributors a precise claim to prove or refute.",
+      "credit": "Paul Erdős posed the question in his 1979 Acta paper. Cheuk Fung Lau established the bound for gaps at or above a fixed threshold. Terence Tao and Joni Teräväinen explain the difficulty of short gaps.",
+      "motivation": "A barrier is an endpoint that no smaller positive integer can jump past in one step when the step length is its number of distinct prime factors. Infinitely many such endpoints would force the increasing trajectories starting above one to meet.",
+      "statement": "Are there infinitely many positive integers $n$ such that every positive integer $m<n$ satisfies\n$$\nm+\\omega(m)\\le n?\n$$",
+      "title": "Erdős Problem 413 on barriers for the distinct prime factor count"
+    },
+    "zh": {
+      "contribution": "Lean 命题固定素因子数的系数为一，并要求无穷多个端点各自同时满足所有正间距的条件，供贡献者证明或否证。",
+      "credit": "Paul Erdős 在一九七九年的 Acta 论文中提出此问。Cheuk Fung Lau 证明了从一个固定阈值起的间距满足所求不等式。Terence Tao 和 Joni Teräväinen 解释了短间距的难处。",
+      "motivation": "从一个正整数出发，每一步加上它的不同素因子数。障碍是任何更小的正整数都无法一步越过的端点。如果这类端点有无穷多个，从大于一的整数出发的递增轨道最终会相遇。",
+      "statement": "是否有无穷多个正整数 $n$，使得每个小于 $n$ 的正整数 $m$ 都满足\n$$\nm+\\omega(m)\\le n\\,?\n$$",
+      "title": "Erdős 第 413 题：不同素因子数的障碍"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-230914-40BD-DistinctPrimeFactorCountHasInfinitelyManyBarriers",
+  "review_scope": {
+    "boundary_cases": "端点 1 的内层范围为空。m = 1 在 n > 1 时测试零个素因子。m = n − 1 在 n > 1 时要求至多一个不同素因子，m = n 则在范围外。取 n = 3、m = 2 可以达到等号。",
+    "correspondence": {
+      "conclusion": "对无穷多个正整数 n，所有满足 1 ≤ m < n 的整数 m 都有 m + ω(m) ≤ n。其否定等价于存在一个界，使每个大于该界的正端点都有一个更小的正整数 m 违反不等式。",
+      "correspondence": "Set.Infinite 对符合全称条件的端点集合断言无限性。固定 Formal Conjectures 的 parts.i 在实数中比较并允许零。自然数加法与顺序在实数嵌入下保持，零处的计数为零，纳入零作为 m 不增加约束，删去端点零不改变无限性。令 k = n − m，逆变换为 m = n − k，便在每个正 n 上双向对应 1 ≤ m < n 与 1 ≤ k < n，消去两边同一个 m 即得 ω(n − k) ≤ k。",
+      "definitions": "原文 ν(m) 与现代题面 ω(m) 指同一函数。Mathlib 的 ArithmeticFunction.cardDistinctFactors 计算去重后的素因子列表长度。它在 1 处取零，素数的正整数次幂都只计一个不同素因子。",
+      "hypotheses": "端点 n 与被检验的 m 都取正整数，每个端点覆盖自己下方所有正整数。条件只有 0 < n、0 < m 和 m < n，系数固定为一。冻结题面与管理详情两种语言都保留这些条件。",
+      "reviewer": "site-review-bL6uMhWhe5TWOH9Pw3TpqCJ2uEVHtXnH2gkCJQbb_a0",
+      "scope": "审核对应 parts.i 的闭合命题及其否定。Lau v3 猜想 2 与本目标等价。推论 1.5 仅给出统一阈值 k₀ ≥ 2 以上的单位系数界。固定正系数可自由选择的第二问、按重数计数的变体、Selfridge 的有限计算以及关于素因子指数乘积的定理各有自己的真假范围。",
+      "source_statement": "Paul Erdős 在 Acta Math. Acad. Sci. Hungar. 33 (1–2), 1979, 71–80 的印本第 71 页第 1 节式（1）定义障碍。以 “Perhaps I should explain why I considered (1)” 开头的一段定义 ν 并问其障碍是否有无穷多个。Mathematics Magazine 52 (2), 1979, 67–70 的印本第 68 页第 4 题 Barriers 同样给出两项不同素因子数提问。Thomas F. Bloom 编目的 Erdős 第 413 题第一问明确写出单位系数不等式。"
+    },
+    "dependencies": "Target.lean 导入 Mathlib。Set.Infinite 表达自然数集合无限，ArithmeticFunction.cardDistinctFactors 给出素因子计数。目标用 def 定义 Prop，内部绑定两个变量，源码没有引入证明假设。源码审核核对了固定文件字节，题仓准入和解答验收以正式 CI 回执为准。",
+    "domains": "Lean 用自然数和显式正性条件表示正整数，因子数也取自然数。源式与目标都要求严格的 m < n，且比较结论都允许等号。",
+    "nonvacuity": "端点 6 满足条件，因为每个更小正整数至多有一个不同素因子。端点 7 在 m = 6 处失败，因为 6 加 2 大于 7。单个端点失败只判定该端点，否证无限性需要排除所有充分大的端点。",
+    "preparer": "site-publication-438d8b5ba7658913b1824215547aad0ea0d9729a",
+    "reviewer": "site-review-bL6uMhWhe5TWOH9Pw3TpqCJ2uEVHtXnH2gkCJQbb_a0",
+    "source_sha256": "bcda6e1230f269a52924d68c160ae9b98a1b73275754228f4fc2606d501ddec6",
+    "target_digest": "2eba3ec5e4edf8d3462a4eabbd64ca4dc89236bdfd2f848fab5f3f00508c34ff"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Section 1, printed p. 71, equation (1) and the paragraph before Theorem 1. Infinitely many barriers for the distinct prime factor count.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős posed the question. Cheuk Fung Lau proved the unit-coefficient inequality for gaps above a fixed threshold in Corollary 1.5 of his 2026 preprint.",
+    "revision": "438d8b5ba7658913b1824215547aad0ea0d9729a",
+    "sha256": "bcda6e1230f269a52924d68c160ae9b98a1b73275754228f4fc2606d501ddec6"
+  },
+  "source_digest": "bcda6e1230f269a52924d68c160ae9b98a1b73275754228f4fc2606d501ddec6",
+  "sources": {
+    "README.md": {
+      "sha256": "bcda6e1230f269a52924d68c160ae9b98a1b73275754228f4fc2606d501ddec6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nSet.Infinite {n : ℕ | 0 < n ∧\n  ∀ m : ℕ, 0 < m → m < n → m + ArithmeticFunction.cardDistinctFactors m ≤ n}\n)\n",
+    "state": "preparing",
+    "target_digest": "2eba3ec5e4edf8d3462a4eabbd64ca4dc89236bdfd2f848fab5f3f00508c34ff"
+  },
+  "target_id": "proposition"
+}
